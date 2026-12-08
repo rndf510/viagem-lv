@@ -45,8 +45,8 @@ button,input,textarea{font:inherit}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0;color:var(--mute);font-size:13px;align-items:center}
 .leg b{color:var(--gold)}
 .stick{position:sticky;top:0;z-index:3;background:rgba(11,11,11,.97);border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
-.secs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;border:1px solid var(--gold);border-radius:12px;padding:3px}
-.sc{min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--gold);font-weight:700;font-size:13px;padding:0 1px;cursor:pointer;line-height:1.1}
+.secs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;border:1px solid var(--gold);border-radius:12px;padding:3px}
+.sc{min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--gold);font-weight:700;font-size:12px;padding:0 1px;cursor:pointer;line-height:1.1}
 .sc[aria-pressed=true]{background:var(--gold);color:#0b0b0b}
 .tabs{display:grid;gap:4px;margin-top:6px}
 .tb{min-height:38px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-weight:600;font-size:13px;padding:0 2px;cursor:pointer;line-height:1.1}
@@ -70,7 +70,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,t
  <div class="inst"><button id="inst" type="button" hidden>Instalar app</button><span id="offl"></span></div>
 </div></header>
 <div class="stick band"><div class="wrap">
- <div class="secs" role="group" aria-label="Seção"><button class="sc" type="button" data-s="r">Roteiro</button><button class="sc" type="button" data-s="f">Comida</button><button class="sc" type="button" data-s="a">Atrações</button><button class="sc" type="button" data-s="v" id="bsv">Salvos</button><button class="sc" type="button" data-s="b">Buscar</button></div>
+ <div class="secs" role="group" aria-label="Seção"><button class="sc" type="button" data-s="r">Roteiro</button><button class="sc" type="button" data-s="p">Lugares</button><button class="sc" type="button" data-s="f">Comida</button><button class="sc" type="button" data-s="a">Atrações</button><button class="sc" type="button" data-s="v" id="bsv">Salvos</button><button class="sc" type="button" data-s="b">Buscar</button></div>
  <div class="tabs" id="tabs" role="group" aria-label="Aba"></div>
  <div class="srch" id="srch" hidden><input id="q" type="search" placeholder="Nome, hotel, comida ou atração" autocomplete="off" enterkeyhint="search" aria-label="Buscar"><button id="qx" type="button" aria-label="Limpar busca">×</button></div>
  <nav class="regs" id="regs" aria-label="Regiões ou dias"></nav>
@@ -695,6 +695,25 @@ function attrView(){
  return h+(body||NADA);
 }
 
+// lugares: atrações e comida juntas por local e região
+const PF=[['cheap','Grátis ou $'],['fav','Favoritos'],['nd','Ainda não fui']];
+let pflt=new Set();
+const pOKa=x=>{for(const f of pflt){if(f==='cheap'&&x.t!==0)return false;if(f==='fav'&&!ST.fav[x.key])return false;if(f==='nd'&&ST.done[x.key])return false}return true};
+const pOKf=e=>{for(const f of pflt){if(f==='cheap'&&e.t!==0)return false;if(f==='fav'&&!ST.fav[e.key])return false;if(f==='nd'&&ST.done[e.key])return false}return true};
+const foodTiers=L=>T.map(([tl,sym],i)=>{const F=L.filter(e=>e.t===i);return F.length?`<div class="tier"><div class="tl"><span>Comida · ${tl}</span><span>${sym}</span></div>${ul(F.map(e=>fe(e)))}</div>`:''}).join('');
+function placesView(){
+ const x=AR.find(y=>y.id===cur),FV=[...FIX.values()];
+ let h=`<div class="rhead"><h2>${esc(x.n)}</h2><p>O que fazer e onde comer em cada hotel ou lugar desta região.</p></div>`+fltBar(PF,pflt);
+ const plcs=PL.filter(p=>p.r===cur);
+ let body=plcs.map((p,i)=>{const at=A.filter(a=>a.p===p&&pOKa(a)).sort((a,b)=>a.t-b.t),fd=FV.filter(e=>e.pl===p.id&&pOKf(e)).sort((a,b)=>a.t-b.t);if(!at.length&&!fd.length)return '';
+  const c=[at.length?cnt(at.length,'atração','atrações'):'',fd.length?cnt(fd.length,'restaurante','restaurantes'):''].filter(Boolean).join(' · ');
+  return `<details class="meal"${i<2||pflt.size?' open':''}><summary>${esc(p.n)}<small>${esc(c)}${DIST[p.id]?'<br>'+esc(DIST[p.id]):''}</small></summary>${at.length?`<div class="tier"><div class="tl"><span>O que fazer</span><span>${at.length}</span></div>${ul(at.map(a=>ali(a,false)))}</div>`:''}${foodTiers(fd)}</details>`}).join('');
+ const ids=new Set(plcs.map(p=>p.id)),rest=FV.filter(e=>e.r===cur&&!(e.pl&&ids.has(e.pl))&&!(e.pl&&PL.some(p=>p.id===e.pl&&p.r!==cur))&&pOKf(e));
+ if(rest.length){const by={};rest.forEach(e=>{(by[e.w]=by[e.w]||[]).push(e)});
+  body+=`<details class="meal"${pflt.size?' open':''}><summary>Outros lugares da região<small>${cnt(rest.length,'restaurante','restaurantes')}</small></summary>${Object.keys(by).sort().map(w=>`<div class="tier"><div class="tl"><span>${esc(w)}</span><span>${by[w].length}</span></div>${ul(by[w].sort((a,b)=>a.t-b.t).map(e=>fe(e)))}</div>`).join('')}</details>`}
+ return h+(body||NADA)+`<p class="note">Atrações e restaurantes juntos por local. Distâncias aproximadas a partir do meio da Strip.</p>`;
+}
+
 // roteiro
 const nowD=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=15&&d.getDate()<=23?String(d.getDate()):null};
 let day=nowD()||(()=>{try{const d=localStorage.getItem('lvb-day');return DAYS.some(x=>x[0]===d)?d:'15'}catch(e){return '15'}})();
@@ -760,7 +779,7 @@ const LEG=`<div class="leg"><b>Ações:</b><span>✓ já fomos</span><span>☆ f
 const $=id=>document.getElementById(id);
 const secsEl=document.querySelector('.secs'),tabsEl=$('tabs'),srchEl=$('srch'),qEl=$('q'),regsEl=$('regs'),out=$('out'),bsv=$('bsv');
 let sec='r',ftab='m',atab='l',cur='centro',qv='';
-const setv=s=>{const h=(s||'').split('-');if(h[0]&&'rfavb'.includes(h[0])&&h[0].length===1)sec=h[0];if(h[0]==='f'&&h[1]&&'mtra'.includes(h[1]))ftab=h[1];if(h[0]==='a'&&h[1]&&'lygns'.includes(h[1]))atab=h[1];if(RG.some(r=>r.id===h[2]))cur=h[2]};
+const setv=s=>{const h=(s||'').split('-');if(h[0]&&'rpfavb'.includes(h[0])&&h[0].length===1)sec=h[0];if(h[0]==='f'&&h[1]&&'mtra'.includes(h[1]))ftab=h[1];if(h[0]==='a'&&h[1]&&'lygns'.includes(h[1]))atab=h[1];if(RG.some(r=>r.id===h[2]))cur=h[2]};
 try{setv(localStorage.getItem('lvb-view'))}catch(e){}
 try{if(location.hash.length>1)setv(location.hash.slice(1))}catch(e){}
 const vstr=()=>sec+'-'+(sec==='a'?atab:ftab)+'-'+cur;
@@ -772,12 +791,12 @@ function draw(){
  tabsEl.hidden=!TL;
  if(TL){tabsEl.style.gridTemplateColumns=`repeat(${TL.length},minmax(0,1fr))`;tabsEl.innerHTML=TL.map(([k,l])=>`<button class="tb" type="button" data-t="${k}" aria-pressed="${k===act}">${l}</button>`).join('')}
  srchEl.hidden=sec!=='b';
- const showR=(sec==='f'&&ftab!=='a')||(sec==='a'&&atab==='l');
+ const showR=(sec==='f'&&ftab!=='a')||(sec==='a'&&atab==='l')||sec==='p';
  regsEl.hidden=!(showR||sec==='r');
  if(sec==='r'){const td=nowD();regsEl.innerHTML=DAYS.map(([d,w])=>`<button class="rg${td===d?' today':''}" type="button" data-day="${d}" aria-pressed="${d===day}">${d}/12<small>${w}${PLN[d].length?' · '+PLN[d].length:''}</small></button>`).join('')}
  else if(showR)regsEl.innerHTML=RG.map(x=>`<button class="rg" type="button" data-id="${x.id}" aria-pressed="${x.id===cur}">${esc(x.n)}</button>`).join('');
  const b=regsEl.querySelector('[aria-pressed=true]');if(b)regsEl.scrollLeft=Math.max(0,b.offsetLeft-16);
- out.innerHTML=sec==='r'?planView():sec==='f'?foodView():sec==='a'?attrView():sec==='v'?savedView():searchView();
+ out.innerHTML=sec==='r'?planView():sec==='p'?placesView():sec==='f'?foodView():sec==='a'?attrView():sec==='v'?savedView():searchView();
  count();remember();
 }
 const top0=()=>window.scrollTo({top:0,behavior:'smooth'});
@@ -812,7 +831,7 @@ out.addEventListener('click',async e=>{
   if(act==='plan'){const it=findItem(k);openSheet({k,name:it?it.n:'',day:nowD()||day});return}
   const m=act==='fav'?ST.fav:ST.done;if(m[k])delete m[k];else m[k]=1;save();count();
   if(sec==='v')out.innerHTML=savedView();else out.querySelectorAll('.it').forEach(el=>{if(el.dataset.k===k)paint(el)});return}
- const f=e.target.closest('.fc');if(f){const S=sec==='f'?fflt:aflt,k=f.dataset.f;if(S.has(k))S.delete(k);else S.add(k);draw();return}
+ const f=e.target.closest('.fc');if(f){const S=sec==='f'?fflt:sec==='p'?pflt:aflt,k=f.dataset.f;if(S.has(k))S.delete(k);else S.add(k);draw();return}
  const g=e.target.closest('.go');if(g){cur=g.dataset.go;draw();top0();return}
  const pa=e.target.closest('[data-pa]');
  if(pa){const id=pa.closest('li').dataset.id,L=PLN[day],i=L.findIndex(x=>x.id===id);if(i<0)return;const ent=L[i],w=pa.dataset.pa;
