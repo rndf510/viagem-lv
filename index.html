@@ -403,49 +403,53 @@ const T=[['Econômico / fast food','$'],['Regular','$$'],['Alta gastronomia','$$
 const ML=[['a','Almoço'],['s','Snacks'],['j','Jantar'],['o','Sobremesas']];
 const CZ=[['sea','Frutos do mar'],['caj','Cajun'],['bbq','BBQ americano'],['stk','Steakhouse'],['bra','Brasileiro'],['bur','Hambúrguer e americano'],['chk','Frango frito'],['mex','Mexicano'],['lat','Latino'],['ita','Italiano'],['fra','Francês'],['med','Grego e mediterrâneo'],['chi','Chinês'],['jap','Japonês'],['kor','Coreano'],['tha','Thai'],['vie','Vietnamita'],['asi','Asiática e fusion'],['haw','Havaiano'],['ind','Indiano']];
 const RD={
- centro:{sea:['','Bubba Gump Shrimp Co.|Harmon Corner, 3717 Las Vegas Blvd','Catch|ARIA'],
+ centro:{sea:['','Bubba Gump Shrimp Co.|Harmon Corner, 3717 Las Vegas Blvd;Red Lobster|2325 E Flamingo Rd, 10 min de carro|Red Lobster 2325 E Flamingo Rd','Catch|ARIA'],
   stk:['','','Ruth’s Chris Steak House|Harrah’s;STK|Cosmopolitan'],
-  bur:['Nathan’s Famous (hot dog)|Horseshoe','Rainforest Cafe|Harmon Corner, 3717 Las Vegas Blvd;The Cheesecake Factory|Forum Shops;Ramsay’s Kitchen|Harrah’s',''],
+  bur:['Nathan’s Famous (hot dog)|Horseshoe;McDonald’s|entre o Casino Royale e o Harrah’s, 3475 Las Vegas Blvd|McDonalds 3475 S Las Vegas Blvd;McDonald’s (Metro, 2 andares)|Harmon Corner, 3717 Las Vegas Blvd|McDonalds 3717 S Las Vegas Blvd;Whataburger|3752 Las Vegas Blvd, perto do ARIA e do Waldorf Astoria|Whataburger 3752 S Las Vegas Blvd;Jack in the Box (24h)|780 E Flamingo Rd, 10 min de carro|Jack in the Box 780 E Flamingo Rd','Rainforest Cafe|Harmon Corner, 3717 Las Vegas Blvd;The Cheesecake Factory|Forum Shops;Ramsay’s Kitchen|Harrah’s;Buffalo Wild Wings|Planet Hollywood;Applebee’s|Boulevard Mall, 3340 S Maryland Pkwy, 10 min de carro|Applebees 3340 S Maryland Pkwy',''],
   chk:['Chick-fil-A|Miracle Mile Shops, fecha aos domingos;Dave’s Hot Chicken|Miracle Eats, Miracle Mile Shops;Chicken Guy!|Celebrity Food Hall, Caesars Palace;Jollibee (filipino)|3890 S Maryland Pkwy, 10 min de carro','',''],
-  mex:['Taco Bell Cantina|Strip, na altura da Harmon Ave|Taco Bell Cantina Las Vegas Strip','',''],
-  ita:['Pizza Cake (Buddy Valastro)|Harrah’s','',''],
-  din:['','Hash House A Go Go|LINQ','']},
- sul:{bur:['Nathan’s Famous (hot dog)|New York-New York, MGM Grand e Luxor|Nathans Famous New York New York Las Vegas;Johnny Rockets|Mandalay Bay e MGM Grand|Johnny Rockets MGM Grand','Hard Rock Cafe|Showcase Mall, 3771 Las Vegas Blvd;Dick’s Last Resort|Excalibur;Tom’s Urban|New York-New York;Wahlburgers|Mandalay Bay',''],
+  mex:['Taco Bell Cantina|Strip, na altura da Harmon Ave|Taco Bell Cantina Las Vegas Strip;Chipotle|3475 Las Vegas Blvd, em frente ao Harrah’s|Chipotle 3475 S Las Vegas Blvd;Roberto’s Taco Shop (24h)|rede de Las Vegas, 545 E Twain Ave, 10 min de carro|Robertos Taco Shop 545 E Twain Ave','',''],
+  ita:['Pizza Cake (Buddy Valastro)|Harrah’s;Metro Pizza|rede de Las Vegas, 1395 E Tropicana Ave, 10 min de carro|Metro Pizza 1395 E Tropicana Ave','',''],
+  din:['Starbucks (24h)|Planet Hollywood;Starbucks|LINQ Promenade;Starbucks|Flamingo;Starbucks|Caesars Palace, Torre Augustus|Starbucks Augustus Tower Caesars Palace','Hash House A Go Go|LINQ',''],
+  chi:['','P.F. Chang’s|Planet Hollywood, 3667 Las Vegas Blvd','']},
+ sul:{bur:['Nathan’s Famous (hot dog)|New York-New York, MGM Grand e Luxor|Nathans Famous New York New York Las Vegas;Johnny Rockets|Mandalay Bay e MGM Grand|Johnny Rockets MGM Grand;In-N-Out Burger|4888 Dean Martin Dr, na Tropicana atrás do New York-New York (5 min de carro)|In-N-Out 4888 Dean Martin Dr;Wendy’s|praça do Showcase Mall, 3785 Las Vegas Blvd, confirme se ainda abre|Wendys Showcase Mall;McDonald’s (24h)|3999 Las Vegas Blvd, perto do letreiro|McDonalds 3999 S Las Vegas Blvd','Hard Rock Cafe|Showcase Mall, 3771 Las Vegas Blvd;Dick’s Last Resort|Excalibur;Tom’s Urban|New York-New York;Wahlburgers|Mandalay Bay',''],
   ita:['','Olive Garden|Showcase Mall, 3767 Las Vegas Blvd',''],
-  chi:['Panda Express|praça do Showcase Mall','','']},
- norte:{bur:['Five Guys (flagship)|Grand Canal Shoppes, Venetian','',''],
+  chi:['Panda Express|praça do Showcase Mall','',''],
+  din:['Starbucks|MGM Grand, uma das unidades abre 24h|Starbucks MGM Grand','','']},
+ norte:{bur:['Five Guys (flagship)|Grand Canal Shoppes, Venetian;McDonald’s (Viva McDonald’s)|perto do Circus Circus|Viva McDonalds Las Vegas','',''],
   chk:['Popeyes|praça do Grand Canal Shoppes, Venetian','',''],
   chi:['Panda Express|praça da Venetian','',''],
   stk:['','Outback Steakhouse|Casino Royale','The Capital Grille|Fashion Show Mall'],
-  mex:['','Señor Frog’s|Treasure Island',''],
-  din:['Denny’s|Casino Royale','','']},
+  mex:['Chipotle|Fashion Show Mall','Señor Frog’s|Treasure Island',''],
+  din:['Denny’s|Casino Royale;IHOP (24h)|1809 S Las Vegas Blvd, perto da STRAT|IHOP 1809 S Las Vegas Blvd','','']},
  fremont:{sea:['','','Chart House|Golden Nugget'],
   bbq:['','Tony Roma’s (costela)|Fremont Hotel',''],
   bur:['Five Guys|Plaza, confirme se já abriu','',''],
-  din:['Denny’s|Neonopolis','','']},
+  din:['Denny’s|Neonopolis;Pinkbox Doughnuts|rede de Las Vegas, dentro do Plaza, 1 N Main St|Pinkbox Doughnuts Plaza Las Vegas','','']},
  area15:{kor:['','Gen Korean BBQ|Spring Mountain Rd',''],
-  bur:['In-N-Out Burger|W Sahara Ave, perto do Palace Station','',''],
+  bur:['In-N-Out Burger|W Sahara Ave, perto do Palace Station;Arby’s|6010 W Flamingo Rd, 15 min de carro|Arbys 6010 W Flamingo Rd','',''],
   chk:['Wingstop|Palace Station','',''],
   chi:['Panda Express|Palace Station','',''],
-  din:['85°C Bakery Cafe|Chinatown','','']},
+  din:['85°C Bakery Cafe|Chinatown','The Egg & I|rede de Las Vegas, 4533 W Sahara Ave, café da manhã e almoço, até 15h|The Egg and I 4533 W Sahara Ave;BabyStacks Cafe|rede de Las Vegas, 3508 Wynn Rd, panquecas, até 13h ou 14h|BabyStacks Cafe 3508 Wynn Rd','']},
  summerlin:{ita:['','Olive Garden|10800 W Charleston Blvd',''],
   bur:['Capriotti’s (sanduíches)|praça do Red Rock','Dave & Buster’s|Summerlin;Yard House|Red Rock',''],
   chk:['Wingstop|praça do Red Rock;Chick-fil-A|Charleston e Fort Apache, perto do Boca Park, fecha aos domingos|Chick-fil-A Charleston Fort Apache Las Vegas','',''],
   chi:['Panda Express|praça do Red Rock','',''],
-  din:['','Hash House A Go Go|W Sahara Ave','']},
+  din:['Pinkbox Doughnuts (24h)|rede de Las Vegas, Boca Park, 800 S Rampart Blvd|Pinkbox Doughnuts 800 S Rampart Blvd','Hash House A Go Go|W Sahara Ave;BabyStacks Cafe|rede de Las Vegas, 2400 N Buffalo Dr|BabyStacks Cafe 2400 N Buffalo Dr;Rachel’s Kitchen|rede de Las Vegas, Town Center Dr, Summerlin (a primeira unidade)|Rachels Kitchen Town Center Summerlin','']},
  sul2:{sea:['','King’s Fish House|Henderson;Red Lobster|Henderson',''],
   stk:['','Texas Roadhouse|1421 W Sunset Rd, Henderson',''],
-  bur:['Five Guys|1321 W Sunset Rd, Henderson;Fatburger|Green Valley Ranch','Red Robin|Galleria at Sunset, Henderson;Lazy Dog Restaurant|Henderson',''],
+  bur:['Five Guys|1321 W Sunset Rd, Henderson;Fatburger|Green Valley Ranch;Burger King|7810 Las Vegas Blvd S, ao sul do Town Square|Burger King 7810 S Las Vegas Blvd','Red Robin|Galleria at Sunset, Henderson;Lazy Dog Restaurant|Henderson',''],
   chk:['Chick-fil-A|7010 Las Vegas Blvd S, perto do Town Square, fecha aos domingos|Chick-fil-A 7010 Las Vegas Blvd S;Chick-fil-A|460 N Stephanie St, Henderson, fecha aos domingos','',''],
   ita:['','North Italia|Fiesta Henderson',''],
-  din:['','Hash House A Go Go|Henderson','']}
+  din:['','Hash House A Go Go|Henderson;Egg Works|rede de Las Vegas, 2490 E Sunset Rd, café da manhã e almoço|Egg Works 2490 E Sunset Rd;Rachel’s Kitchen|rede de Las Vegas, The District, Green Valley Ranch, Henderson|Rachels Kitchen Village Walk Dr Henderson',''],
+  mex:['Roberto’s Taco Shop (24h)|rede de Las Vegas, 7390 Las Vegas Blvd S, perto do Town Square|Robertos Taco Shop 7390 S Las Vegas Blvd','','']}
 };
+
 const CZR=CZ.concat([['din','Café da manhã, diner e padaria']]);
 const WH={chk:'centro',lat:'fremont',sea:'centro',caj:'area15',bbq:'norte',stk:'centro',bra:'centro',bur:'centro',mex:'norte',ita:'centro',fra:'centro',med:'norte',chi:'area15',jap:'area15',kor:'area15',tha:'area15',vie:'area15',asi:'norte',haw:'fremont',ind:'centro'};
 const NB=n=>n.replace(/\s*\(.*?\)/g,'').replace(/[’‘]/g,"'").trim().toLowerCase();
 const MIC={};[["joël robuchon","2"],["l'atelier de joël robuchon","1"],["restaurant guy savoy","1"],["é by josé andrés","1"],["china poblano","b"],["esther's kitchen","b"],["yen viet kitchen","b"],["anima by edo","b"],["bouchon","b"],["cote","b"],["estiatorio milos","b"],["gymkhana","b"],["kabuto","b"],["kame omakase","b"],["lamaii","b"],["michael mina","b"],["mott 32","b"],["partage","b"],["pho ga bac bac","b"],["ping pang pong","b"],["soulbelly bbq","b"],["sparrow + wolf","b"],["stubborn seed","b"],["wing lei","b"]].forEach(([k,v])=>MIC[k]=v);
 const H24={"earl of sandwich":"24H","grand lux cafe":"24H","café americano":"24H","café belle madeleine":"24H","shokku ramen":"24H","oyster bar":"24H","pho kim long":"24H","fulton street food hall":"24H","ellis island village pub":"24H","market street café":"24H","saginaw's delicatessen":"24H","american coney island":"24H","america":"24H","taco bell cantina":"24H","peppermill":"24H qui–dom"};
-const CH=new Set(["in-n-out burger","in-n-out","shake shack","chipotle","raising cane's","the cheesecake factory","p.f. chang's","yard house","texas de brazil","fogo de chão","fleming's steakhouse","brio italian grille","brio","bonefish grill","earl of sandwich","black tap","grand lux cafe","benihana","maggiano's","bj's restaurant & brewhouse","bj's","true food kitchen","north italia","kona grill","häagen-dazs","panda express","popeyes","chick-fil-a","dave's hot chicken","five guys","denny's","hash house a go go","nathan's famous","johnny rockets","wingstop","capriotti's","fatburger","tommy bahama","carmine's","ocean prime","nobu","zuma","catch","sugar factory","salt & straw","randy's donuts","85°c bakery cafe","hard rock cafe","olive garden","rainforest cafe","bubba gump shrimp co.","red robin","red lobster","texas roadhouse","outback steakhouse","the capital grille","ruth's chris steak house","stk","dick's last resort","señor frog's","taco bell cantina","wahlburgers","dave & buster's","king's fish house","lazy dog restaurant","tony roma's","chart house","jollibee","gen korean bbq","chicken guy!","pinkbox doughnuts","irv's burgers","lobster me","tacos el gordo","yardbird","juniors","fogo de chão"]);
+const CH=new Set(["starbucks","jack in the box","applebee's","burger king","roberto's taco shop","metro pizza","the egg & i","babystacks cafe","rachel's kitchen","egg works","mcdonald's","wendy's","arby's","whataburger","ihop","buffalo wild wings","p.f. chang's","in-n-out burger","in-n-out","shake shack","chipotle","raising cane's","the cheesecake factory","p.f. chang's","yard house","texas de brazil","fogo de chão","fleming's steakhouse","brio italian grille","brio","bonefish grill","earl of sandwich","black tap","grand lux cafe","benihana","maggiano's","bj's restaurant & brewhouse","bj's","true food kitchen","north italia","kona grill","häagen-dazs","panda express","popeyes","chick-fil-a","dave's hot chicken","five guys","denny's","hash house a go go","nathan's famous","johnny rockets","wingstop","capriotti's","fatburger","tommy bahama","carmine's","ocean prime","nobu","zuma","catch","sugar factory","salt & straw","randy's donuts","85°c bakery cafe","hard rock cafe","olive garden","rainforest cafe","bubba gump shrimp co.","red robin","red lobster","texas roadhouse","outback steakhouse","the capital grille","ruth's chris steak house","stk","dick's last resort","señor frog's","taco bell cantina","wahlburgers","dave & buster's","king's fish house","lazy dog restaurant","tony roma's","chart house","jollibee","gen korean bbq","chicken guy!","pinkbox doughnuts","irv's burgers","lobster me","tacos el gordo","yardbird","juniors","fogo de chão"]);
 const bd=n=>{const k=NB(n),m=MIC[k],h=H24[k];let s='';if(m==='2')s+='<span class="mi" title="2 estrelas Michelin" aria-label="2 estrelas Michelin">★★</span>';else if(m==='1')s+='<span class="mi" title="1 estrela Michelin" aria-label="1 estrela Michelin">★</span>';else if(m==='b')s+='<span class="bib" title="Bib Gourmand ou recomendado pelo Guia Michelin" aria-label="Bib Gourmand ou recomendado pelo Guia Michelin">BIB</span>';if(h)s+='<span class="h24" aria-label="Aberto '+h.replace('24H','24 horas')+'">'+h+'</span>';return s};
 const P=s=>s?s.split(';').map(x=>{const[n,w,q]=x.split('|');return{n,w,q:q||(n.replace(/\s*\(.*?\)/g,'')+' '+w.split(/[;,]/)[0])}}):[];
 
