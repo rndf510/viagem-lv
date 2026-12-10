@@ -670,7 +670,17 @@ const NADA='<div class="meal empty"><h3>Nada com esses filtros</h3><p>Desmarquem
 // comida
 const tierBlocks=(arr)=>T.map(([tl,sym],i)=>{const L=P(arr&&arr[i]).filter(o=>fOK(o,i));return L.length?`<div class="tier"><div class="tl"><span>${tl}</span><span>${sym}</span></div>${ul(L.map(o=>fli(o)))}</div>`:''}).join('');
 const countArr=arr=>(arr||[]).reduce((s,v,i)=>s+P(v).filter(o=>fOK(o,i)).length,0);
+function allFood(kind){
+ const C=kind==='t'?CZ:CZR;
+ let h=`<div class="rhead"><h2>${kind==='t'?'Típicas':'Redes'} · todas as regiões</h2><p>Todas as opções juntas, por culinária e preço, com a região de cada uma.</p></div>`+fltBar(FF,fflt);
+ const body=C.map(([k,l],ci)=>{const L=[[],[],[]],seen=new Set();
+  FR.forEach(r=>{const arr=kind==='t'?(r.t||{})[k]:(RD[r.id]||{})[k];if(!arr)return;arr.forEach((v,i)=>P(v).forEach(o=>{const key=o.n+'|'+o.w;if(seen.has(key))return;seen.add(key);if(fOK(o,i))L[i].push(Object.assign({},o,{w0:o.w,w:o.w+' · '+r.n}))}))});
+  const n=L[0].length+L[1].length+L[2].length;if(!n)return '';
+  return `<details class="meal"${ci===0||fflt.size?' open':''}><summary>${l}<small>${cnt(n,'opção','opções')}</small></summary>${T.map(([tl,sym],i)=>L[i].length?`<div class="tier"><div class="tl"><span>${tl}</span><span>${sym}</span></div>${ul(L[i].map(o=>fli(o,'',kind==='r'||CH.has(NB(o.n)))))}</div>`:'').join('')}</details>`}).join('');
+ return h+(body||NADA)+`<p class="note">Toque numa região no topo para voltar a ver só ela.</p>`;
+}
 function foodView(){
+ if(fall&&(ftab==='t'||ftab==='r'))return allFood(ftab);
  const x=FR.find(y=>y.id===cur);let h='',body='';
  if(ftab==='a'){
   h=`<div class="rhead"><h2>Tudo por culinária</h2><p>Típicas e redes de todas as regiões juntas.</p></div>`+fltBar(FF,fflt);
@@ -831,7 +841,7 @@ const LEG=`<div class="leg"><b>Ações:</b><span>✓ já fomos</span><span>☆ f
 // estado e desenho
 const $=id=>document.getElementById(id);
 const secsEl=document.querySelector('.secs'),tabsEl=$('tabs'),srchEl=$('srch'),qEl=$('q'),regsEl=$('regs'),out=$('out'),bsv=$('bsv');
-let sec='r',ftab='m',atab='l',cur='centro',qv='';
+let sec='r',ftab='m',atab='l',cur='centro',qv='',fall=false;
 const setv=s=>{const h=(s||'').split('-');if(h[0]&&'rpfavb'.includes(h[0])&&h[0].length===1)sec=h[0];if(h[0]==='f'&&h[1]&&'mtra'.includes(h[1]))ftab=h[1];if(h[0]==='a'&&h[1]&&'lygns'.includes(h[1]))atab=h[1];if(RG.some(r=>r.id===h[2]))cur=h[2]};
 try{setv(localStorage.getItem('lvb-view'))}catch(e){}
 try{if(location.hash.length>1)setv(location.hash.slice(1))}catch(e){}
@@ -847,7 +857,7 @@ function draw(){
  const showR=(sec==='f'&&ftab!=='a')||(sec==='a'&&atab==='l')||sec==='p';
  regsEl.hidden=!(showR||sec==='r');
  if(sec==='r'){const td=nowD();regsEl.innerHTML=DAYS.map(([d,w])=>`<button class="rg${td===d?' today':''}" type="button" data-day="${d}" aria-pressed="${d===day}">${d}/12<small>${w}${PLN[d].length?' · '+PLN[d].length:''}${PLN[d].some(e=>warnOf(e,d))?' ⚠':''}</small></button>`).join('')}
- else if(showR)regsEl.innerHTML=RG.map(x=>`<button class="rg" type="button" data-id="${x.id}" aria-pressed="${x.id===cur}">${esc(x.n)}</button>`).join('');
+ else if(showR){const allOn=sec==='f'&&(ftab==='t'||ftab==='r');regsEl.innerHTML=(allOn?`<button class="rg" type="button" data-id="__all" aria-pressed="${fall}">Todas as regiões</button>`:'')+RG.map(x=>`<button class="rg" type="button" data-id="${x.id}" aria-pressed="${x.id===cur&&!(allOn&&fall)}">${esc(x.n)}</button>`).join('')}
  const b=regsEl.querySelector('[aria-pressed=true]');if(b)regsEl.scrollLeft=Math.max(0,b.offsetLeft-16);
  out.innerHTML=sec==='r'?planView():sec==='p'?placesView():sec==='f'?foodView():sec==='a'?attrView():sec==='v'?savedView():searchView();
  count();remember();
@@ -859,7 +869,7 @@ const thb=$('thb'),setTh=t=>{document.documentElement.dataset.theme=t;thb.textCo
 $('qb').addEventListener('click',()=>{const lb=$('legbox'),open=lb.hidden;if(open&&!lb.innerHTML)lb.innerHTML=LEG;lb.hidden=!open;$('qb').setAttribute('aria-expanded',open)});
 secsEl.addEventListener('click',e=>{const b=e.target.closest('.sc');if(!b)return;sec=b.dataset.s;draw();top0();if(sec==='b')setTimeout(()=>{try{qEl.focus()}catch(x){}},60)});
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;if(sec==='f')ftab=b.dataset.t;else atab=b.dataset.t;draw();top0()});
-regsEl.addEventListener('click',e=>{const b=e.target.closest('.rg');if(!b)return;if(b.dataset.day)day=b.dataset.day;else cur=b.dataset.id;draw();top0()});
+regsEl.addEventListener('click',e=>{const b=e.target.closest('.rg');if(!b)return;if(b.dataset.day)day=b.dataset.day;else if(b.dataset.id==='__all')fall=true;else{cur=b.dataset.id;fall=false}draw();top0()});
 qEl.addEventListener('input',()=>{qv=qEl.value;out.innerHTML=searchView()});
 qEl.addEventListener('keydown',e=>{if(e.key==='Enter')qEl.blur()});
 $('qx').addEventListener('click',()=>{qEl.value='';qv='';out.innerHTML=searchView();qEl.focus()});

@@ -19,7 +19,7 @@ Guia offline de comida e atrações em Las Vegas, de 15 a 22 de dezembro de 2026
 ## Arquivos
 
 - `index.html`: o app inteiro, com dados e fontes embutidos.
-- `sw.js`: guarda o app no celular para uso offline. Ao publicar mudanças, aumente o número em `lvb-v6`.
+- `sw.js`: guarda o app no celular para uso offline. Ao publicar mudanças, aumente o número em `lvb-v7`.
 - `manifest.webmanifest` e `icon-*.png`: nome, cores e ícone do app.
 
 O botão Mapa abre o Google Maps e precisa de internet. Favoritos e "já fomos" ficam salvos só no celular.
