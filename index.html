@@ -463,12 +463,12 @@ const P=s=>s?s.split(';').map(x=>{const[n,w,q]=x.split('|');return{n,w,q:q||(n.r
 
 const AR=[
 {id:'centro',n:'Strip Centro',p:'Paris, Bellagio, Cosmopolitan, ARIA, Crystals, Planet Hollywood, Caesars, LINQ, Flamingo e os cassinos do dia 21.'},
-{id:'sul',n:'Strip Sul',p:'Letreiro, Park MGM, New York-New York, Excalibur, Luxor, Mandalay Bay, MGM Grand, Showcase Mall, T-Mobile Arena e Allegiant (dias 15 e 20).'},
+{id:'sul',n:'Strip Sul',p:'Letreiro, Park MGM, New York-New York, Excalibur, Luxor, Mandalay Bay, MGM Grand, Showcase Mall, T-Mobile Arena e Allegiant (dias 15 e 20). Com carro: Pinball Hall of Fame e South Premium Outlets.'},
 {id:'norte',n:'Strip Norte',p:'Venetian, Palazzo, Sphere, Treasure Island, Wynn, Fashion Show, Resorts World, Fontainebleau, Circus Circus, Sahara e STRAT (dias 18, 19 e 22).'},
-{id:'fremont',n:'Fremont e centro antigo',p:'Mob Museum, Neon Museum, Fremont Street, Container Park e Arts District (dia 16).'},
+{id:'fremont',n:'Fremont e centro antigo',p:'Mob Museum, Neon Museum, Fremont Street, Container Park e Arts District (dia 16). Com carro: Springs Preserve.'},
 {id:'area15',n:'AREA15 e Chinatown',p:'AREA15, com o Museum of Ice Cream (dia 16), e Chinatown (dia 17).'},
 {id:'summerlin',n:'Summerlin e Outlet',p:'Outlet, Déjà Blue e Downtown Summerlin (dia 17).'},
-{id:'sul2',n:'Henderson e Town Square',p:'Holiday Cactus Garden, em Henderson (dia 15), e Town Square (dia 19).'}];
+{id:'sul2',n:'Henderson e Town Square',p:'Holiday Cactus Garden, em Henderson (dia 15), e Town Square (dia 19). Com carro: Galleria at Sunset.'}];
 // Item: [nome, faixa 0-3, preço, tipo, descrição, {rt:dia no roteiro, cp:COMPRADO, rs:reservar, ag:idade, nt:horário ideal, x:Natal, sb:faixa de show, q:busca no mapa}]
 const PL=[
 {id:'paris',r:'centro',n:'Paris Las Vegas',q:'Paris Las Vegas',i:[
@@ -530,6 +530,10 @@ const PL=[
  ['Show da Olivia Rodrigo',3,'ingresso comprado','sp','Às 19h.',{rt:'20/12, 19h',cp:'COMPRADO',sb:2,q:'T-Mobile Arena'}]]},
 {id:'alle',r:'sul',n:'Allegiant Stadium',q:'Allegiant Stadium',i:[
  ['Jogo dos Raiders',3,'ingresso comprado','exp','Só entra bolsa transparente.',{rt:'20/12',cp:'COMPRADO',q:'Allegiant Stadium'}]]},
+{id:'pinball',r:'sul',n:'Pinball Hall of Fame',q:'Pinball Hall of Fame',i:[
+ ['Pinball Hall of Fame',0,'Entrada grátis · cada jogo se paga em moedas','ime','Centenas de máquinas de fliperama, antigas e novas, ao sul do letreiro. Das 10h às 21h (até 22h sex e sáb).',{q:'Pinball Hall of Fame 4925 S Las Vegas Blvd'}]]},
+{id:'southout',r:'sul',n:'Las Vegas South Premium Outlets',q:'Las Vegas South Premium Outlets',i:[
+ ['Compras no South Premium Outlets',0,'Grátis','com','Mais de 140 lojas de marca com desconto, 4 km ao sul da Strip. Em dezembro, das 10h às 20h (até 21h de 18 a 22/12).',{q:'Las Vegas South Premium Outlets 7400 S Las Vegas Blvd'}]]},
 
 {id:'venetian',r:'norte',n:'Venetian e Palazzo',q:'Venetian',i:[
  ['Canais e Praça São Marcos',0,'Grátis','fot','Céu pintado, canais e artistas de rua no Grand Canal Shoppes.',{rt:'19/12',q:'Grand Canal Shoppes'}],
@@ -571,6 +575,8 @@ const PL=[
  ['Mantis (louva-a-deus que solta fogo)',0,'Grátis','sg','Escultura de 12 m que solta fogo com música a cada 30 min, do anoitecer às 23h. Depois das 21h o parque é só para 21+, então vejam antes das 21h.',{ag:'21+ APÓS 21H',nt:'NOITE',q:'Downtown Container Park'}]]},
 {id:'b18',r:'fremont',n:'Arts District (18b)',q:'18b Arts District',i:[
  ['Murais e brechós',0,'Grátis','fot','Inclui o mural “Greetings from Las Vegas”, na 1237 S Main St.',{rt:'16/12',q:'18b Arts District Las Vegas'}]]},
+{id:'springs',r:'fremont',n:'Springs Preserve',q:'Springs Preserve',i:[
+ ['Springs Preserve',1,'adulto ≈ US$ 19 · 3 a 17 anos ≈ US$ 11','mus','Jardins, trilhas, animais do deserto e museus no lugar onde a cidade nasceu. Qui a seg, das 9h às 16h (última entrada às 15h); fecha ter e qua.',{q:'Springs Preserve 333 S Valley View Blvd'}]]},
 
 {id:'a15',r:'area15',n:'AREA15',q:'AREA15',i:[
  ['Distrito AREA15',0,'Entrada grátis · 11h30–22h','ime','Instalações de arte, bares e lojas; só as atrações são pagas.',{rt:'16/12',q:'AREA15 Las Vegas'}],
@@ -601,6 +607,8 @@ const PL=[
  ['Shopping a céu aberto',0,'Grátis','com','Almoço do dia 19 no caminho da devolução do carro.',{rt:'19/12, 10h',q:'Town Square Las Vegas'}],
  ['Snow in the Square',0,'Grátis','nat','Show de neve de 10 min com música. Horário dos últimos anos: seg–qui às 19h, sex–dom às 19h e 20h, até 22 ou 23/12 (2026 ainda não anunciado).',{x:1,nt:'19H',q:'Town Square Las Vegas'}],
  ['Fotos com o Papai Noel',1,'fotos pagas (confirmem o preço)','nat','Nos últimos anos exigiu reserva online até 22/12; nos dias 23 e 24 é sem reserva.',{x:1,rs:1,q:'Town Square Las Vegas'}]]}
+,{id:'galleria',r:'sul2',n:'Galleria at Sunset (Henderson)',q:'Galleria at Sunset Henderson',i:[
+ ['Shopping Galleria at Sunset',0,'Grátis','com','Shopping coberto com mais de 130 lojas, entre elas Macy’s, Dillard’s e JCPenney. A poucos minutos do Ethel M.',{q:'Galleria at Sunset 1300 W Sunset Rd Henderson'}]]}
 ];
 const TY=[['vis','Mirantes e vistas'],['sg','Shows grátis'],['sp','Shows e ingressos de show'],['nat','Natal'],['mus','Museus e exposições'],['ime','Imersivos e interativos'],['rad','Radicais'],['ani','Animais e aquários'],['fot','Fotos, arte e arquitetura'],['exp','Experiências e passeios'],['com','Compras e lojas temáticas'],['cas','Hotéis só de passagem']];
 const TR=[['Grátis','grátis'],['Até ~US$ 35','$'],['US$ 35–100','$$'],['US$ 100+','$$$']];
@@ -614,7 +622,7 @@ const DAYS=[['15','Ter'],['16','Qua'],['17','Qui'],['18','Sex'],['19','Sáb'],['
 const nz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
 
 // distância aproximada a partir do meio da Strip (Paris e Bellagio) e palavras para achar restaurantes no mesmo lugar
-const DIST={paris:'no meio da Strip',bellagio:'3 min a pé do Paris',cosmo:'8 min a pé do Paris',aria:'12 min a pé do Paris',ph:'4 min a pé do Paris',caesars:'8 min a pé do Paris',linq:'12 min a pé do Paris',flamingo:'10 min a pé do Paris',passa:'10–15 min a pé do Paris',sign:'10 min de carro',park:'15 min a pé do Paris',nyny:'20 min a pé do Paris',excal:'25 min a pé do Paris',luxor:'30 min a pé (bonde grátis desde o Excalibur)',mandalay:'35 min a pé (bonde grátis desde o Excalibur)',mgm:'20 min a pé do Paris',tmo:'15 min a pé do Paris',alle:'35 min a pé do Paris',venetian:'20 min a pé do Paris',sphere:'25 min a pé do Paris',ti:'25 min a pé do Paris',wynn:'35 min a pé do Paris',fashion:'30 min a pé do Paris',rw:'10 min de carro',cc:'10 min de carro',strat:'12 min de carro',mob:'15 min de carro',neon:'15 min de carro',fse:'15 min de carro',cp:'15 min de carro',b18:'10 min de carro',a15:'10 min de carro',china:'10 min de carro',outlet:'15 min de carro',deja:'25 min de carro',dts:'25 min de carro',ethel:'20 min de carro',ts:'10 min de carro'};
+const DIST={paris:'no meio da Strip',bellagio:'3 min a pé do Paris',cosmo:'8 min a pé do Paris',aria:'12 min a pé do Paris',ph:'4 min a pé do Paris',caesars:'8 min a pé do Paris',linq:'12 min a pé do Paris',flamingo:'10 min a pé do Paris',passa:'10–15 min a pé do Paris',sign:'10 min de carro',park:'15 min a pé do Paris',nyny:'20 min a pé do Paris',excal:'25 min a pé do Paris',luxor:'30 min a pé (bonde grátis desde o Excalibur)',mandalay:'35 min a pé (bonde grátis desde o Excalibur)',mgm:'20 min a pé do Paris',tmo:'15 min a pé do Paris',alle:'35 min a pé do Paris',venetian:'20 min a pé do Paris',sphere:'25 min a pé do Paris',ti:'25 min a pé do Paris',wynn:'35 min a pé do Paris',fashion:'30 min a pé do Paris',rw:'10 min de carro',cc:'10 min de carro',strat:'12 min de carro',mob:'15 min de carro',neon:'15 min de carro',fse:'15 min de carro',cp:'15 min de carro',b18:'10 min de carro',a15:'10 min de carro',china:'10 min de carro',outlet:'15 min de carro',deja:'25 min de carro',dts:'25 min de carro',ethel:'20 min de carro',ts:'10 min de carro',pinball:'10 min de carro',southout:'10 min de carro',springs:'15 min de carro',galleria:'20 min de carro'};
 const KW={paris:['paris'],bellagio:['bellagio'],cosmo:['cosmopolitan','cosmo'],aria:['aria','crystals'],ph:['planet hollywood','miracle mile'],caesars:['caesars','forum shops'],linq:['linq'],flamingo:['flamingo'],passa:['horseshoe','harrah','cromwell','casino royale'],park:['park mgm'],nyny:['new york','nyny'],excal:['excalibur'],luxor:['luxor'],mandalay:['mandalay'],mgm:['mgm grand','showcase'],venetian:['venetian','palazzo','grand canal'],ti:['treasure island'],wynn:['wynn','encore'],fashion:['fashion show'],rw:['resorts world','fontainebleau'],cc:['circus circus'],strat:['strat','sahara'],fse:['fremont','golden nugget','circa','el cortez','downtown grand'],cp:['container park'],b18:['arts district','18b'],a15:['area15'],china:['chinatown','spring mountain'],outlet:['premium outlets','outlet'],dts:['downtown summerlin'],ts:['town square'],ethel:['ethel m']};
 const KWR=Object.fromEntries(Object.entries(KW).map(([k,a])=>[k,new RegExp('\\b('+a.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b')]));
 const placeOf=w=>{const t=nz(w);for(const k in KWR)if(KWR[k].test(t))return k;return null};
@@ -771,6 +779,7 @@ const WARN=[
  [e=>e.k==='a:Snow in the Square|ts',(d,t)=>t&&(t<'18:45'||t>'20:15')?'A neve é às 19h (e às 20h de sexta a domingo).':''],
  [e=>e.k==='a:Fontes do Bellagio|bellagio',(d,t)=>t&&t>'06:00'&&t<([6,0].includes(WD[d])?'12:00':'15:00')?([6,0].includes(WD[d])?'No fim de semana as fontes começam ao meio-dia.':'Em dia de semana as fontes começam às 15h.'):''],
  [e=>e.k==='a:Big Shot (brinquedo no topo da torre)|strat',(d,t)=>t&&(t<'14:00'||t>'22:00')?'O Big Shot funciona das 14h às 22h.':''],
+[e=>e.k==='a:Springs Preserve|springs',(d,t)=>[2,3].includes(WD[d])?'O Springs Preserve fecha às terças e quartas.':(t&&t>'15:00'?'A última entrada no Springs Preserve é às 15h.':'')],
  [e=>!!e.k&&e.k.startsWith('f:')&&NB(e.k.slice(2).split('|')[0])==='chick-fil-a',(d,t)=>WD[d]===0?'O Chick-fil-A fecha aos domingos.':''],
 ];
 const warnOf=(e,d)=>{for(const[m,f]of WARN){if(m(e)){const w=f(d,e.t||'');if(w)return w}}return ''};
